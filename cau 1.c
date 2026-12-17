@@ -1,33 +1,24 @@
 #include <stdio.h>
 
-void TimMaxMin(int *a, int n, int *max, int *min) {
-    *max = *a;
-    *min = *a;
-
-    for (int i = 1; i < n; i++) {
-        if (*(a + i) > *max)
-            *max = *(a + i);
-
-        if (*(a + i) < *min)
-            *min = *(a + i);
+// Ham tinh giai thua cua so nguyen n
+long long tinh_giai_thua(int n) {
+    if (n < 0) return -1;
+    long long giai_thua = 1;
+    for (int i = 1; i <= n; i++) {
+        giai_thua *= i;
     }
+    return giai_thua;
 }
 
 int main() {
-    int a[100], n, max, min;
-
-    printf("Nhap n: ");
+    int n;
+    printf("Nhap so n can tinh giai thua: ");
     scanf("%d", &n);
-
-    for (int i = 0; i < n; i++) {
-        printf("a[%d] = ", i);
-        scanf("%d", a + i);
+    long long ket_qua = tinh_giai_thua(n);
+    if (ket_qua == -1) {
+        printf("Loi: n phai la so nguyen khong am!\n");
+    } else {
+        printf("%d! = %lld\n", n, ket_qua);
     }
-
-    TimMaxMin(a, n, &max, &min);
-
-    printf("So lon nhat: %d\n", max);
-    printf("So nho nhat: %d\n", min);
-
     return 0;
 }
